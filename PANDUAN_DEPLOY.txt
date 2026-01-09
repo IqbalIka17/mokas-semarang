@@ -1,0 +1,40 @@
+PANDUAN DEPLOYMENT APLIKASI MOKAS
+=================================
+
+Berikut adalah langkah-langkah untuk mengupload aplikasi ini ke layanan hosting (cPanel, 000webhost, Niagahoster, dll).
+
+LANGKAH 1: PERSIAPAN DATABASE
+-----------------------------
+1. Login ke Panel Hosting Anda.
+2. Cari menu "MySQL Databases".
+3. Buat Database baru (misal: `u123_mokas`).
+4. Buat User Database baru (misal: `u123_admin`) dan Password.
+5. Hubungkan User ke Database (Add User to Database) dan centang "ALL PRIVILEGES".
+6. Buka menu "phpMyAdmin" di hosting.
+7. Pilih database yang baru dibuat.
+8. Klik menu "Import" -> Pilih file `mokas_db.sql` yang ada di folder proyek ini -> Klik "Go/Kirim".
+
+LANGKAH 2: UPLOAD FILE
+----------------------
+1. Buka menu "File Manager" di hosting.
+2. Masuk ke folder `public_html` (ini adalah folder utama website).
+3. Hapus file default (jika ada, misal `default.php` atau `index.html`).
+4. Upload semua file dari folder proyek `mokas` Anda ke dalam `public_html`.
+   (Tips: Zip dulu folder proyek Anda di komputer, upload file .zip, lalu Extract di File Manager hosting agar lebih cepat).
+
+LANGKAH 3: KONFIGURASI KONEKSI
+------------------------------
+1. Di File Manager hosting, cari file `config/database.php`.
+2. Edit file tersebut (Klik Kanan -> Edit).
+3. Ubah bagian berikut sesuai data di LANGKAH 1:
+
+   $host = 'localhost';        // Tetap localhost
+   $db_name = 'u123_mokas';    // Sesuaikan nama database hosting
+   $username = 'u123_admin';   // Sesuaikan username database hosting
+   $password = 'password_anda'; // Sesuaikan password database hosting
+
+4. Simpan perubahan.
+
+SELESAI!
+--------
+Buka domain website Anda (misal: `namadomain.com` atau `mokas.000webhostapp.com`). Aplikasi seharusnya sudah berjalan.
